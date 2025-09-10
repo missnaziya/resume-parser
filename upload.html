@@ -1,0 +1,31 @@
+<!-- upload.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Uploader</title>
+</head>
+<body>
+  <h2>Upload Your Resume</h2>
+  <form id="uploadForm" enctype="multipart/form-data">
+    <input type="file" name="resume" accept=".pdf,.doc,.docx,.txt" required />
+    <button type="submit">Upload</button>
+  </form>
+
+  <h3>Extracted Information:</h3>
+  <pre id="result"></pre>
+
+  <script>
+    document.getElementById('uploadForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const response = await fetch('http://localhost:5000/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const result = await response.json();
+      document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+    });
+  </script>
+</body>
+</html>
